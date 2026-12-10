@@ -1,0 +1,17 @@
+name: My First AI Automation
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 3 * * *"
+
+jobs:
+  run-agent:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Start automation
+        run: |
+          echo "Hello! My AI agent is running."
+          echo "Automation successful!"
+          date
