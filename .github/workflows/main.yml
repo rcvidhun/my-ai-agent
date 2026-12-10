@@ -1,4 +1,4 @@
-  name: My AI Automation
+name: My AI Automation
 
 on:
   workflow_dispatch:
@@ -29,3 +29,4 @@ jobs:
         with:
           name: cybersecurity-internships
           path: internships_report.md
+          if-no-files-found: error
