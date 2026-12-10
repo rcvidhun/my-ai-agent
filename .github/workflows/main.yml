@@ -1,4 +1,4 @@
-name: My First AI Automation
+name: My AI Automation
 
 on:
   workflow_dispatch:
@@ -10,8 +10,18 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Start automation
-        run: |
-          echo "Hello! My AI agent is running."
-          echo "Automation successful!"
-          date
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install libraries
+        run: pip install -r requirements.txt
+
+      - name: Run AI Agent
+        run: python agent.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
