@@ -1,9 +1,7 @@
-name: My AI Automation
+  name: My AI Automation
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "30 3 * * *"
 
 jobs:
   run-agent:
@@ -25,3 +23,9 @@ jobs:
         run: python agent.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+
+      - name: Save Internship Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: cybersecurity-internships
+          path: internships_report.md
